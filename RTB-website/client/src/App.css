@@ -60,7 +60,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  height: 120px;
 }
 
 .navbar-logo {
@@ -68,11 +68,19 @@ button {
   font-weight: bold;
   color: #2c3e50;
   text-decoration: none;
-  transition: color 0.3s;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-logo:hover {
-  color: #3498db;
+  opacity: 0.8;
+}
+
+.logo-image {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
 }
 
 .navbar-menu {
@@ -94,8 +102,8 @@ button {
 
 .navbar-menu li a:hover,
 .navbar-menu li a.active {
-  color: #3498db;
-  border-bottom-color: #3498db;
+  color: #2563eb;
+  border-bottom-color: #2563eb;
 }
 
 /* Footer */
@@ -121,7 +129,7 @@ button {
 
 .footer-section h3 {
   margin-bottom: 15px;
-  color: #3498db;
+  color: #3b82f6;
 }
 
 .footer-section p {
@@ -136,7 +144,7 @@ button {
 }
 
 .footer-section a:hover {
-  color: #3498db;
+  color: #3b82f6;
 }
 
 .social-links {
@@ -154,7 +162,7 @@ button {
 /* Common Styles */
 .divider {
   border: none;
-  border-top: 3px solid #3498db;
+  border-top: 3px solid #2563eb;
   width: 100px;
   margin: 20px 0 40px;
 }
@@ -170,7 +178,7 @@ button {
 
 .btn-primary {
   background: white;
-  color: #667eea;
+  color: #2563eb;
 }
 
 .btn-primary:hover {
@@ -186,7 +194,7 @@ button {
 
 .btn-secondary:hover {
   background: white;
-  color: #667eea;
+  color: #2563eb;
 }
 
 /* Home Page */
@@ -195,7 +203,7 @@ button {
 }
 
 .hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   color: white;
   padding: 100px 20px;
   text-align: center;
@@ -270,7 +278,7 @@ button {
 }
 
 .contact-item h4 {
-  color: #3498db;
+  color: #2563eb;
   margin-bottom: 10px;
 }
 
@@ -286,7 +294,7 @@ button {
 }
 
 .contact-item a:hover {
-  color: #3498db;
+  color: #2563eb;
 }
 
 .awards-section {
@@ -305,6 +313,28 @@ button {
 .awards-section p {
   margin: 10px 0;
   color: #666;
+}
+
+.homeadvisor-award {
+  margin-top: 30px;
+}
+
+.award-link {
+  display: inline-block;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+}
+
+.award-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.award-image {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
 /* About Page */
@@ -346,7 +376,7 @@ button {
   padding: 15px;
   margin-bottom: 15px;
   background: #f8f9fa;
-  border-left: 4px solid #3498db;
+  border-left: 4px solid #2563eb;
   border-radius: 4px;
 }
 
@@ -362,7 +392,7 @@ button {
 }
 
 .inspection-item {
-  background: #3498db;
+  background: #2563eb;
   color: white;
   padding: 20px;
   text-align: center;
@@ -373,7 +403,7 @@ button {
 
 .inspection-item:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
 /* Services Page */
@@ -434,7 +464,7 @@ button {
   background: #f8f9fa;
   padding: 25px;
   border-radius: 8px;
-  border-left: 4px solid #3498db;
+  border-left: 4px solid #2563eb;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -456,7 +486,7 @@ button {
 }
 
 .cta-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   color: white;
   padding: 50px;
   border-radius: 12px;
@@ -520,7 +550,7 @@ button {
 }
 
 .contact-item h3 {
-  color: #3498db;
+  color: #2563eb;
   margin-bottom: 10px;
   font-size: 20px;
 }
@@ -537,7 +567,7 @@ button {
 }
 
 .contact-item a:hover {
-  color: #3498db;
+  color: #2563eb;
 }
 
 .social-section {
@@ -552,7 +582,7 @@ button {
 .social-link {
   display: inline-block;
   padding: 10px 20px;
-  background: #3498db;
+  background: #2563eb;
   color: white;
   text-decoration: none;
   border-radius: 8px;
@@ -560,7 +590,7 @@ button {
 }
 
 .social-link:hover {
-  background: #2980b9;
+  background: #1e40af;
 }
 
 .contact-form {
@@ -595,7 +625,7 @@ button {
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #3498db;
+  border-color: #2563eb;
 }
 
 .form-group textarea {
@@ -605,7 +635,7 @@ button {
 .submit-button {
   width: 100%;
   padding: 15px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -617,7 +647,7 @@ button {
 
 .submit-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
 }
 
 .success-message {
@@ -772,7 +802,7 @@ button {
   background: #f8f9fa;
   padding: 25px;
   border-radius: 12px;
-  border-left: 4px solid #3498db;
+  border-left: 4px solid #2563eb;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -812,7 +842,7 @@ button {
 }
 
 .reviews-cta {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   color: white;
   padding: 50px;
   border-radius: 12px;
@@ -853,7 +883,7 @@ button {
   border-radius: 12px;
   text-align: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border-top: 4px solid #3498db;
+  border-top: 4px solid #2563eb;
 }
 
 .cert-item h3 {
@@ -865,6 +895,19 @@ button {
 .cert-item p {
   color: #666;
   margin: 0;
+}
+
+.cert-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.cert-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
 }
 
 /* Auth Pages (Login/Signup) */
@@ -899,18 +942,18 @@ button {
 }
 
 .auth-footer a {
-  color: #667eea;
+  color: #2563eb;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s;
 }
 
 .auth-footer a:hover {
-  color: #764ba2;
+  color: #1e40af;
 }
 
 .navbar-button {
-  background: #667eea;
+  background: #2563eb;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -922,11 +965,11 @@ button {
 }
 
 .navbar-button:hover {
-  background: #764ba2;
+  background: #1e40af;
 }
 
 .navbar-user {
-  color: #667eea;
+  color: #2563eb;
   font-weight: 500;
   padding: 5px 0;
 }
@@ -959,7 +1002,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   padding: 20px;
 }
 
@@ -982,7 +1025,7 @@ button {
 .login-button {
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -994,7 +1037,7 @@ button {
 
 .login-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
 }
 
 .login-button:disabled {
@@ -1147,7 +1190,7 @@ button {
 }
 
 .role-badge.admin {
-  background: #667eea;
+  background: #2563eb;
   color: white;
 }
 
@@ -1247,13 +1290,13 @@ button {
 
 .filter-btn:hover {
   background: #e9ecef;
-  border-color: #3498db;
+  border-color: #2563eb;
 }
 
 .filter-btn.active {
-  background: #3498db;
+  background: #2563eb;
   color: white;
-  border-color: #3498db;
+  border-color: #2563eb;
 }
 
 .admin-form-container {
@@ -1374,6 +1417,10 @@ button {
     padding: 15px 20px;
   }
 
+  .logo-image {
+    height: 70px;
+  }
+
   .navbar-menu {
     flex-wrap: wrap;
     gap: 15px;
@@ -1383,6 +1430,10 @@ button {
 
   .navbar-menu li a {
     font-size: 14px;
+  }
+
+  .award-image {
+    max-width: 250px;
   }
 
   .footer-content {

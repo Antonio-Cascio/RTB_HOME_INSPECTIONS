@@ -227,18 +227,33 @@ function Reviews() {
         <div className="certifications">
           <h2>Certifications & Awards</h2>
           <div className="cert-grid">
-            <div className="cert-item">
+            <a
+              href="https://www.homeadvisor.com/rated.RTBHomeInspections.52848582.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-item cert-link"
+            >
               <h3>HomeAdvisor</h3>
               <p>Screened & Approved</p>
-            </div>
-            <div className="cert-item">
+            </a>
+            <a
+              href="https://www.homeadvisor.com/rated.RTBHomeInspections.52848582.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-item cert-link"
+            >
               <h3>Best of Award</h3>
               <p>Award Winner</p>
-            </div>
-            <div className="cert-item">
+            </a>
+            <a
+              href="https://www.homeadvisor.com/rated.RTBHomeInspections.52848582.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-item cert-link"
+            >
               <h3>Top Rated</h3>
               <p>Business by HomeAdvisor</p>
-            </div>
+            </a>
           </div>
         </div>
       </div>

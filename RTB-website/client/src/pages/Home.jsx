@@ -1,3 +1,5 @@
+import HomeAdvisorAward from "../images/HomeAdvisorWinner2018.png";
+
 function Home() {
   return (
     <div className="home-page">
@@ -81,6 +83,20 @@ function Home() {
             <p>RTB Home Inspections is HomeAdvisor Screened & Approved</p>
             <p>Top Rated Business by HomeAdvisor</p>
             <p>RTB Home Inspections - Excellent Customer Service</p>
+            <div className="homeadvisor-award">
+              <a
+                href="https://www.homeadvisor.com/rated.RTBHomeInspections.52848582.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="award-link"
+              >
+                <img
+                  src={HomeAdvisorAward}
+                  alt="HomeAdvisor 2018 Winner"
+                  className="award-image"
+                />
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import CompanyLogo from "../images/CompanyLogo.png";
 
 const Navbar = () => {
   const location = useLocation();
@@ -19,7 +20,7 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          RTB Home Inspections
+          <img src={CompanyLogo} alt="RTB Home Inspections" className="logo-image" />
         </Link>
         <ul className="navbar-menu">
           <li>
