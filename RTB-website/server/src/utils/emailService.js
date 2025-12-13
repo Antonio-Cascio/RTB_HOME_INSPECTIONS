@@ -40,11 +40,7 @@ export const sendContactEmail = async (contactData) => {
       subject: `New Inspection Request from ${contactData.name}`,
       html: `
         <h2>New Inspection Request</h2>
-        <p><strong>Name:</strong> ${contactData.name}</p>
-        <p><strong>Email:</strong> ${contactData.email}</p>
-        ${contactData.phone ? `<p><strong>Phone:</strong> ${contactData.phone}</p>` : ""}
-        <p><strong>Message:</strong></p>
-        <p>${contactData.message.replace(/\n/g, "<br>")}</p>
+        ${contactData.message ? contactData.message.replace(/\n/g, "<br>") : ""}
         <hr>
         <p><small>This request was submitted through the RTB Home Inspections website.</small></p>
       `,

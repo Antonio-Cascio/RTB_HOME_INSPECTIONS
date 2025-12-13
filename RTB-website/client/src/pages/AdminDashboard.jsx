@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const AdminDashboard = () => {
@@ -15,6 +16,7 @@ const AdminDashboard = () => {
     id: null,
     name: null,
   });
+  const [selectedContact, setSelectedContact] = useState(null);
 
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
@@ -113,6 +115,29 @@ const AdminDashboard = () => {
     setDeleteConfirm({ show: false, type: null, id: null, name: null });
   };
 
+  const handleCompleteRequest = async (contactId) => {
+    try {
+      const response = await fetch(`${API_URL}/api/contact/${contactId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status: "completed" }),
+      });
+
+      if (response.ok) {
+        // Refresh data
+        await fetchDashboardData();
+      } else {
+        const data = await response.json();
+        setError(data.message || "Failed to update request");
+      }
+    } catch (err) {
+      setError("Network error. Please try again.");
+    }
+  };
+
   const handleLogout = () => {
     logout();
     window.location.href = "/admin/login";
@@ -133,9 +158,14 @@ const AdminDashboard = () => {
           <h1>Admin Dashboard</h1>
           <p>Welcome back, {user?.name}</p>
         </div>
-        <button onClick={handleLogout} className="logout-button">
-          Logout
-        </button>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+          <Link to="/admin/gallery" className="btn btn-primary" style={{ textDecoration: "none", padding: "10px 20px" }}>
+            Manage Gallery
+          </Link>
+          <button onClick={handleLogout} className="logout-button">
+            Logout
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -276,6 +306,174 @@ const AdminDashboard = () => {
           </table>
         </div>
       </div>
+
+      <div className="contacts-section" style={{ marginTop: "2rem" }}>
+        <h2>Inspection Requests</h2>
+        <div className="contacts-table-container">
+          <table className="users-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Property Address</th>
+                <th>Inspection Type</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {contacts.length > 0 ? (
+                contacts.map((contact) => {
+                  const fullName = contact.firstName && contact.lastName 
+                    ? `${contact.firstName} ${contact.lastName}` 
+                    : contact.name || "N/A";
+                  const phone = contact.phoneAreaCode && contact.phoneNumber
+                    ? `${contact.phoneAreaCode}-${contact.phoneNumber}`
+                    : contact.phoneNumber || contact.phone || "N/A";
+                  const propertyAddress = contact.propertyAddressStreet
+                    ? `${contact.propertyAddressStreet}, ${contact.propertyAddressCity || ""}, ${contact.propertyAddressState || ""}`
+                    : "N/A";
+                  
+                  return (
+                    <tr key={contact._id}>
+                      <td>{fullName}</td>
+                      <td>
+                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                      </td>
+                      <td>
+                        {phone !== "N/A" ? (
+                          <a href={`tel:${phone.replace(/-/g, "")}`}>{phone}</a>
+                        ) : (
+                          "N/A"
+                        )}
+                      </td>
+                      <td style={{ maxWidth: "250px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {propertyAddress}
+                      </td>
+                      <td>{contact.inspectionType || "N/A"}</td>
+                      <td>
+                        <span className={`status-${contact.status}`}>
+                          {contact.status}
+                        </span>
+                      </td>
+                      <td>
+                        {new Date(contact.createdAt).toLocaleDateString()}
+                      </td>
+                      <td>
+                        <div style={{ display: "flex", gap: "8px" }}>
+                          <button
+                            onClick={() => setSelectedContact(contact)}
+                            className="view-button"
+                            style={{ background: "#3498db", color: "white", border: "none", padding: "6px 12px", borderRadius: "4px", cursor: "pointer" }}
+                          >
+                            View
+                          </button>
+                          {contact.status !== "completed" && (
+                            <button
+                              onClick={() => handleCompleteRequest(contact._id)}
+                              className="complete-button"
+                              title="Mark as completed"
+                            >
+                              Complete
+                            </button>
+                          )}
+                          <button
+                            onClick={() =>
+                              handleDeleteClick("contact", contact._id, fullName)
+                            }
+                            className="delete-button"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan="8" style={{ textAlign: "center" }}>
+                    No inspection requests found
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Contact Details Modal */}
+      {selectedContact && (
+        <div className="modal-overlay" onClick={() => setSelectedContact(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "700px", maxHeight: "90vh", overflowY: "auto" }}>
+            <h3>Inspection Request Details</h3>
+            <div style={{ marginTop: "20px" }}>
+              <h4 style={{ marginBottom: "10px", color: "#2c3e50" }}>Contact Information</h4>
+              <p><strong>Name:</strong> {selectedContact.firstName && selectedContact.lastName ? `${selectedContact.firstName} ${selectedContact.lastName}` : selectedContact.name || "N/A"}</p>
+              <p><strong>Email:</strong> <a href={`mailto:${selectedContact.email}`}>{selectedContact.email}</a></p>
+              <p><strong>Phone:</strong> {
+                selectedContact.phoneAreaCode && selectedContact.phoneNumber
+                  ? <a href={`tel:${selectedContact.phoneAreaCode}${selectedContact.phoneNumber}`}>{selectedContact.phoneAreaCode}-{selectedContact.phoneNumber}</a>
+                  : selectedContact.phoneNumber || selectedContact.phone || "N/A"
+              }</p>
+              
+              {(selectedContact.addressStreet || selectedContact.addressCity) && (
+                <>
+                  <h4 style={{ marginTop: "20px", marginBottom: "10px", color: "#2c3e50" }}>Address</h4>
+                  <p>
+                    {selectedContact.addressStreet && <>{selectedContact.addressStreet}<br /></>}
+                    {selectedContact.addressStreet2 && <>{selectedContact.addressStreet2}<br /></>}
+                    {selectedContact.addressCity && selectedContact.addressState && (
+                      <>{selectedContact.addressCity}, {selectedContact.addressState} {selectedContact.addressZip || ""}</>
+                    )}
+                  </p>
+                </>
+              )}
+              
+              <h4 style={{ marginTop: "20px", marginBottom: "10px", color: "#2c3e50" }}>Property Address</h4>
+              <p>
+                {selectedContact.propertyAddressStreet && <>{selectedContact.propertyAddressStreet}<br /></>}
+                {selectedContact.propertyAddressStreet2 && <>{selectedContact.propertyAddressStreet2}<br /></>}
+                {selectedContact.propertyAddressCity && selectedContact.propertyAddressState && (
+                  <>{selectedContact.propertyAddressCity}, {selectedContact.propertyAddressState} {selectedContact.propertyAddressZip || ""}</>
+                )}
+              </p>
+              
+              <h4 style={{ marginTop: "20px", marginBottom: "10px", color: "#2c3e50" }}>Property Details</h4>
+              <p><strong>Type of Inspection:</strong> {selectedContact.inspectionType || "N/A"}</p>
+              <p><strong>Property Type:</strong> {selectedContact.propertyType || "N/A"}</p>
+              <p><strong>Square Footage:</strong> {selectedContact.squareFootage || "N/A"}</p>
+              <p><strong>Foundation Type:</strong> {selectedContact.foundationType || "N/A"}</p>
+              <p><strong>Main Fuel Source:</strong> {selectedContact.mainFuelSource || "N/A"}</p>
+              
+              <h4 style={{ marginTop: "20px", marginBottom: "10px", color: "#2c3e50" }}>Date / Time Preferences</h4>
+              <p><strong>Preferred Date Range:</strong> {selectedContact.preferredDateRange || "N/A"}</p>
+              <p><strong>Time of Day:</strong> {selectedContact.timeOfDayPreference || "N/A"}</p>
+              
+              {selectedContact.comments && (
+                <>
+                  <h4 style={{ marginTop: "20px", marginBottom: "10px", color: "#2c3e50" }}>Comments</h4>
+                  <p style={{ whiteSpace: "pre-wrap" }}>{selectedContact.comments}</p>
+                </>
+              )}
+              
+              <p style={{ marginTop: "20px", fontSize: "0.9rem", color: "#666" }}>
+                <strong>Submitted:</strong> {new Date(selectedContact.createdAt).toLocaleString()}
+              </p>
+            </div>
+            <div className="modal-buttons" style={{ marginTop: "20px" }}>
+              <button
+                onClick={() => setSelectedContact(null)}
+                className="btn-cancel"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Delete Confirmation Modal */}
       {deleteConfirm.show && (

@@ -1,37 +1,143 @@
 import Contact from "../models/Contact.js";
 import { sendContactEmail } from "../utils/emailService.js";
 
+// Helper function to format inspection request for email
+const formatInspectionRequestEmail = (contact) => {
+  let message = `INSPECTION REQUEST DETAILS\n\n`;
+  message += `CONTACT INFORMATION:\n`;
+  message += `Name: ${contact.firstName} ${contact.lastName}\n`;
+  message += `Email: ${contact.email}\n`;
+  message += `Phone: ${contact.phoneAreaCode ? contact.phoneAreaCode + "-" : ""}${contact.phoneNumber}\n\n`;
+  
+  if (contact.addressStreet) {
+    message += `ADDRESS:\n`;
+    message += `${contact.addressStreet}\n`;
+    if (contact.addressStreet2) message += `${contact.addressStreet2}\n`;
+    message += `${contact.addressCity}, ${contact.addressState} ${contact.addressZip}\n\n`;
+  }
+  
+  message += `PROPERTY ADDRESS:\n`;
+  message += `${contact.propertyAddressStreet}\n`;
+  if (contact.propertyAddressStreet2) message += `${contact.propertyAddressStreet2}\n`;
+  message += `${contact.propertyAddressCity}, ${contact.propertyAddressState} ${contact.propertyAddressZip}\n\n`;
+  
+  message += `PROPERTY DETAILS:\n`;
+  message += `Type of Inspection: ${contact.inspectionType}\n`;
+  message += `Property Type: ${contact.propertyType}\n`;
+  message += `Square Footage: ${contact.squareFootage}\n`;
+  message += `Foundation Type: ${contact.foundationType}\n`;
+  message += `Main Fuel Source: ${contact.mainFuelSource}\n\n`;
+  
+  message += `DATE / TIME PREFERENCES:\n`;
+  message += `Preferred Date Range: ${contact.preferredDateRange}\n`;
+  message += `Time of Day: ${contact.timeOfDayPreference}\n\n`;
+  
+  if (contact.comments) {
+    message += `COMMENTS:\n${contact.comments}\n`;
+  }
+  
+  return message;
+};
+
 // @desc    Create a new contact request
 // @route   POST /api/contact
 // @access  Private
 export const createContactRequest = async (req, res) => {
   try {
-    const { name, email, phone, message } = req.body;
+    const {
+      firstName,
+      lastName,
+      phoneAreaCode,
+      phoneNumber,
+      email,
+      addressStreet,
+      addressStreet2,
+      addressCity,
+      addressState,
+      addressZip,
+      propertyAddressStreet,
+      propertyAddressStreet2,
+      propertyAddressCity,
+      propertyAddressState,
+      propertyAddressZip,
+      inspectionType,
+      propertyType,
+      squareFootage,
+      foundationType,
+      mainFuelSource,
+      preferredDateRange,
+      timeOfDayPreference,
+      comments,
+    } = req.body;
     const userId = req.user.id;
 
     // Validation
-    if (!name || !email || !message) {
+    if (!firstName || !lastName || !email || !phoneNumber) {
       return res.status(400).json({
         success: false,
-        message: "Please provide name, email, and message",
+        message: "Please provide first name, last name, email, and phone number",
+      });
+    }
+
+    if (!propertyAddressStreet || !propertyAddressCity || !propertyAddressState || !propertyAddressZip) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide complete property address",
+      });
+    }
+
+    if (!inspectionType || !propertyType || !squareFootage || !foundationType || !mainFuelSource) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide all property details",
+      });
+    }
+
+    if (!preferredDateRange || !timeOfDayPreference) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide date and time preferences",
       });
     }
 
     // Create contact request
     const contact = await Contact.create({
       user: userId,
-      name,
+      firstName,
+      lastName,
+      phoneAreaCode: phoneAreaCode || "",
+      phoneNumber,
       email,
-      phone: phone || "",
-      message,
+      addressStreet: addressStreet || "",
+      addressStreet2: addressStreet2 || "",
+      addressCity: addressCity || "",
+      addressState: addressState || "",
+      addressZip: addressZip || "",
+      propertyAddressStreet,
+      propertyAddressStreet2: propertyAddressStreet2 || "",
+      propertyAddressCity,
+      propertyAddressState,
+      propertyAddressZip,
+      inspectionType,
+      propertyType,
+      squareFootage,
+      foundationType,
+      mainFuelSource,
+      preferredDateRange,
+      timeOfDayPreference,
+      comments: comments || "",
     });
+
+    // Format phone number for email
+    const phone = phoneAreaCode ? `${phoneAreaCode}-${phoneNumber}` : phoneNumber;
+    const name = `${firstName} ${lastName}`;
 
     // Send email
     const emailResult = await sendContactEmail({
       name,
       email,
       phone,
-      message,
+      message: formatInspectionRequestEmail(contact),
     });
 
     if (!emailResult.success) {

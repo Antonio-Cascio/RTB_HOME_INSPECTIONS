@@ -18,7 +18,7 @@ const Footer = () => {
             <h3>Follow Us</h3>
             <div className="social-links">
               <a
-                href="https://www.facebook.com/rtbhomeinspections"
+                href="https://www.facebook.com/people/RTB-Home-inspections/100070015843947/?ref=embed_page"
                 target="_blank"
                 rel="noopener noreferrer"
               >

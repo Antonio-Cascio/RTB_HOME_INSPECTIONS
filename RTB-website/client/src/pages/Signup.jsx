@@ -92,7 +92,7 @@ const Signup = () => {
               minLength={6}
             />
           </div>
-          <button type="submit" disabled={loading} className="btn btn-primary">
+          <button type="submit" disabled={loading} className="login-button">
             {loading ? "Signing up..." : "Sign Up"}
           </button>
         </form>

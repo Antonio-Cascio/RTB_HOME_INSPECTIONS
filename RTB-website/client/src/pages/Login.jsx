@@ -59,7 +59,7 @@ const Login = () => {
               placeholder="Enter your password"
             />
           </div>
-          <button type="submit" disabled={loading} className="btn btn-primary">
+          <button type="submit" disabled={loading} className="login-button">
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>

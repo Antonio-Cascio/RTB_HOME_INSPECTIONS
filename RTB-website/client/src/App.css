@@ -1178,6 +1178,22 @@ button {
   background: #c82333;
 }
 
+.complete-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.complete-button:hover {
+  background: #218838;
+}
+
 .status-approved {
   color: #28a745;
   font-weight: 600;
@@ -1212,6 +1228,48 @@ button {
 
 .contacts-table-container {
   overflow-x: auto;
+}
+
+.gallery-filters {
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s;
+  color: #333;
+}
+
+.filter-btn:hover {
+  background: #e9ecef;
+  border-color: #3498db;
+}
+
+.filter-btn.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.admin-form-container {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-category-section {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .modal-overlay {
