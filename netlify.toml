@@ -1,0 +1,10 @@
+[build]
+  base = "RTB-website/client"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+# SPA redirect - serves index.html for all routes, allowing React Router to handle them
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
